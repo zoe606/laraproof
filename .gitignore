@@ -1,0 +1,51 @@
+# Environment
+.env
+.env.backup
+.env.production
+
+# Dependencies
+/vendor
+/node_modules
+
+# Build outputs
+/public/build
+/public/hot
+/public/storage
+
+# Laravel
+/storage/*.key
+/storage/pail
+*.log
+
+# Database
+/database/database.sqlite
+
+# IDE & Editors
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+.phpactor.json
+
+# AI Tools (local settings)
+/.claude
+/.cursor
+/.gemini
+.mcp.json
+boost.json
+
+# Testing
+.phpunit.result.cache
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Homestead
+Homestead.json
+Homestead.yaml
+
+# Auth
+/auth.json

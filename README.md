@@ -31,6 +31,7 @@ php artisan serve
 
 #### POST /api/login
 
+Request:
 ```json
 {
   "email": "john@example.com",
@@ -53,15 +54,37 @@ Response:
 
 Requires `Authorization: Bearer {token}` header.
 
+Response:
+```json
+{
+  "message": "Logged out successfully",
+  "data": null
+}
+```
+
 ### Users
 
 #### POST /api/users
 
+Request:
 ```json
 {
   "email": "john@example.com",
   "password": "password123",
   "name": "John Doe"
+}
+```
+
+Response (201):
+```json
+{
+  "message": "User created successfully",
+  "data": {
+    "id": 1,
+    "email": "john@example.com",
+    "name": "John Doe",
+    "created_at": "2025-01-01T00:00:00+00:00"
+  }
 }
 ```
 
@@ -73,7 +96,29 @@ Requires `Authorization: Bearer {token}` header.
 | `sortBy` | string | `name`, `email`, or `created_at` (default) |
 | `page` | int | Page number |
 
-Response includes `orders_count` and `can_edit` (authorization based on role).
+Response:
+```json
+{
+  "message": "Success",
+  "data": [
+    {
+      "id": 1,
+      "email": "john@example.com",
+      "name": "John Doe",
+      "role": "user",
+      "created_at": "2025-01-01T00:00:00+00:00",
+      "orders_count": 5,
+      "can_edit": true
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "per_page": 15,
+    "total": 50,
+    "last_page": 4
+  }
+}
+```
 
 **Authorization Rules (`can_edit`):**
 - Administrator: Can edit any user
@@ -143,13 +188,6 @@ app/
 php artisan test                         # Run all tests
 php artisan test --filter=UserController # Filter by name
 ```
-
-43 tests covering:
-- Authentication (login/logout)
-- Validation (all fields, edge cases)
-- Authorization (role-based permissions)
-- Filtering and sorting
-- Email dispatch verification
 
 ### Test Structure
 
